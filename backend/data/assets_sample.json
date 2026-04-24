@@ -1,0 +1,30 @@
+[
+  {
+    "AssetID": 1,
+    "ComputerName": "PCMAIN001",
+    "Manufacturer": "Dell",
+    "Model": "OptiPlex 7090",
+    "ServiceTag": "ABC1234",
+    "OS": "Windows 10 Pro",
+    "OSVersion": "21H2",
+    "InstallDate": "2021-09-15",
+    "LastUser": "CORP\\user0001",
+    "LastBoot": "2026-03-25T07:30:00",
+    "Status": "Aktiv",
+    "Location": "Hauptgebaeude"
+  },
+  {
+    "AssetID": 2,
+    "ComputerName": "NBSALES001",
+    "Manufacturer": "HP",
+    "Model": "EliteBook 840 G7",
+    "ServiceTag": "XYZ7890",
+    "OS": "Windows 11 Pro",
+    "OSVersion": "22H2",
+    "InstallDate": "2022-03-10",
+    "LastUser": "CORP\\user0002",
+    "LastBoot": "2026-03-24T16:00:00",
+    "Status": "Aktiv",
+    "Location": "Lager"
+  }
+]
