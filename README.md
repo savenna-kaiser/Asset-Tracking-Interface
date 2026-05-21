@@ -1,25 +1,25 @@
 # IT Asset Tracking Dashboard
 
-Ein schlankes, selbst gehostetes Web-Tool zur Verwaltung und Statusverfolgung von IT-Geräten (PCs, Notebooks, Workstations) im Unternehmensumfeld.
+A lightweight, self-hosted web tool for managing and tracking the lifecycle status of IT devices (PCs, laptops, workstations) in a corporate environment.
 
-Das Tool entstand aus einem konkreten Praxisproblem: Inventarisierungstools wie Docusnap liefern detaillierte Hardwaredaten, bieten aber keine einfache Möglichkeit, den Lebenszyklus einzelner Geräte zu verfolgen oder operative Kommentare zu hinterlegen. Dieses Dashboard ergänzt genau diese Lücke.
+This tool was born from a real-world problem: inventory tools like Docusnap provide detailed hardware data, but offer no easy way to track the lifecycle of individual devices or attach operational notes. This dashboard fills exactly that gap.
 
-> **Hinweis:** Dieses Projekt wurde mit KI-Unterstützung (GitHub Copilot / Claude) für Code-Generierung und Debugging entwickelt. Die Anwendung selbst enthält keine KI-Komponenten.
-
----
-
-## Was es kann
-
-- **Geräteimport** aus einem Docusnap-CSV-Export (oder kompatiblem Inventartool)
-- **Statusverwaltung** pro Gerät: Neu · Aktiv · IT-Büro · Keller · Unbekannt · Verschrottet
-- **Statusupdate per QR-Code** – QR-Labels ausdrucken, mit dem Smartphone scannen und Gerätestatus direkt vor Ort aktualisieren
-- **Übersichts-Dashboard** mit Aufschlüsselung nach Status, Gerätetyp, Betriebssystem und Standort
-- **Filter & Suche** über Hostname, Modell, Seriennummer und Benutzer
-- **Persistenter Zustand** – Status, Kommentare und Zeitstempel werden in einer lokalen CSV gespeichert; Reimport aus dem Inventartool überschreibt keine operativen Daten
+> **Note:** This project was developed with AI assistance (GitHub Copilot / Claude) for code generation and debugging. The application itself contains no AI components.
 
 ---
 
-## Architektur
+## Features
+
+- **Device import** from a Docusnap CSV export (or compatible inventory tool)
+- **Status management** per device: New · Active · IT Office · Storage · Unknown · Scrapped
+- **Status update via QR code** – print QR labels, scan them with a smartphone, and update device status on the spot
+- **Overview dashboard** with breakdown by status, device type, operating system, and location
+- **Filter & search** by hostname, model, serial number, and user
+- **Persistent state** – status, comments, and timestamps are stored in a local CSV; re-importing from the inventory tool never overwrites operational data
+
+---
+
+## Architecture
 
 ```
 asset-tracking-dashboard/
@@ -27,68 +27,68 @@ asset-tracking-dashboard/
 │   ├── server.js              # Express REST API
 │   ├── package.json
 │   └── data/
-│       ├── assets.csv         # Lokaler Zustand (im Produktivbetrieb git-ignoriert)
-│       └── assets_sample.json # Beispieldaten für die Entwicklung
+│       ├── assets.csv         # Local state (git-ignored in production)
+│       └── assets_sample.json # Sample data for development
 └── frontend/
     ├── src/
-    │   └── App.js             # React SPA (eine Datei, kein Framework-Overhead)
+    │   └── App.js             # React SPA (single file, no framework overhead)
     └── package.json
 ```
 
-Das Backend liest und schreibt eine lokale `assets.csv` als Datenbank. Das ist bewusst so – das Tool ist für einen einzelnen Intranet-Standort konzipiert, wo eine vollwertige Datenbank unverhältnismäßig wäre.
+The backend reads and writes a local `assets.csv` as its database. This is intentional – the tool is designed for a single intranet location where a full database would be disproportionate.
 
-### API-Endpunkte
+### API Endpoints
 
-| Methode | Pfad           | Beschreibung                                               |
-|---------|----------------|------------------------------------------------------------|
-| GET     | /api/clients   | Gibt alle Assets zurück (neue Einträge zuerst)             |
-| POST    | /api/update    | Aktualisiert Status/Kommentar eines einzelnen Assets       |
-| POST    | /api/import    | Importiert/merged Daten aus der Inventarquelle             |
-| GET     | /api/stats     | Gibt aggregierte Zählungen nach Status zurück              |
+| Method | Path           | Description                                              |
+|--------|----------------|----------------------------------------------------------|
+| GET    | /api/clients   | Returns all assets (newest entries first)                |
+| POST   | /api/update    | Updates status/comment for a single asset                |
+| POST   | /api/import    | Imports/merges data from the inventory source            |
+| GET    | /api/stats     | Returns aggregated counts by status                      |
 
 ---
 
-## Technologien
+## Tech Stack
 
-| Technologie       | Verwendung                                      |
+| Technology        | Purpose                                         |
 |-------------------|-------------------------------------------------|
 | React 18          | Frontend SPA                                    |
-| html5-qrcode      | QR-Code-Scanner im Browser                      |
-| qrcode.react      | QR-Code-Generierung für den Druckbereich        |
-| Node.js / Express | REST API Backend                                |
-| csv-parser        | CSV-Verarbeitung                                |
-| Flat-file CSV     | Datenspeicherung (keine Datenbank erforderlich) |
+| html5-qrcode      | QR code scanner in the browser                  |
+| qrcode.react      | QR code generation for the print view           |
+| Node.js / Express | REST API backend                                |
+| csv-parser        | CSV processing                                  |
+| Flat-file CSV     | Data storage (no database required)             |
 
 ---
 
-## Voraussetzungen
+## Prerequisites
 
 - Node.js 18+
-- Netzwerkzugang zur Inventarquelle (z. B. Docusnap-Exportverzeichnis)
+- Network access to the inventory source (e.g. a Docusnap export directory)
 
 ---
 
-## Installation & Start
+## Installation & Setup
 
 ```bash
-# Repository klonen
+# Clone the repository
 git clone https://github.com/savenna-kaiser/IT-Asset-Tracking-Dashboard.git
 cd IT-Asset-Tracking-Dashboard
 
-# Backend starten
+# Start the backend
 cd backend
 npm install
-node server.js        # Läuft auf http://localhost:5000
+node server.js        # Runs on http://localhost:5000
 
-# Frontend starten (separates Terminal)
+# Start the frontend (separate terminal)
 cd frontend
 npm install
-npm start             # Läuft auf http://localhost:3000
+npm start             # Runs on http://localhost:3000
 ```
 
-### Erster Start
+### First Run
 
-Beim Start prüft das Backend, ob bereits eine `assets.csv` existiert. Falls nicht, wird automatisch ein initialer Import aus `INVENTORY_SOURCE_FILE` gestartet. Diesen Pfad in `backend/server.js` auf den eigenen Docusnap-Export anpassen:
+On startup, the backend checks whether an `assets.csv` already exists. If not, it automatically triggers an initial import from `INVENTORY_SOURCE_FILE`. Set this path in `backend/server.js` to point to your own Docusnap export:
 
 ```js
 const INVENTORY_SOURCE_FILE = path.join(
@@ -97,30 +97,36 @@ const INVENTORY_SOURCE_FILE = path.join(
 );
 ```
 
-Für die lokale Entwicklung können die Beispieldaten aus `backend/data/assets_sample.json` genutzt werden.
+For local development, you can use the sample data from `backend/data/assets_sample.json`.
 
 ---
 
-## Importlogik
+## Import Logic
 
-Der `/api/import`-Endpunkt merged neue Inventardaten, ohne operative Felder zu überschreiben:
+The `/api/import` endpoint merges new inventory data without overwriting operational fields:
 
-- **Neue Geräte** (noch nicht in `assets.csv`) werden mit Status `Neu` hinzugefügt
-- **Bekannte Geräte** erhalten aktualisierte technische Felder (OS, Modell, letzter Bootvorgang etc.)
-- **Operative Felder** – Status, Kommentar, LetzteAenderung – werden durch einen Import nie überschrieben
+- **New devices** (not yet in `assets.csv`) are added with status `New`
+- **Known devices** receive updated technical fields (OS, model, last boot time, etc.)
+- **Operational fields** – Status, Comment, LastChanged – are never overwritten by an import
 
-Das macht einen regelmäßigen, automatisierten Reimport sicher und praktikabel.
-
----
-
-## QR-Code-Workflow
-
-Die App enthält eine Druckseite (*QR-Codes drucken*), die für jeden Statuswert ein QR-Label generiert. Diese Labels werden ausgedruckt und an physischen Orten platziert (Lagerregal, Entsorgungsbox, IT-Büro etc.). In der Geräteliste lässt sich per Klick auf „QR-Code" die Kamera öffnen und durch Scannen eines Labels der Status eines Geräts sofort aktualisieren – ohne manuelle Eingabe.
+This makes recurring, automated re-imports safe and practical.
 
 ---
 
-## Bekannte Einschränkungen & mögliche Erweiterungen
+## QR Code Workflow
 
-- Kein Mehrbenutzer-Betrieb: keine Authentifizierung, kein Schreibschutz bei gleichzeitigem Zugriff
-- Nicht für sehr große Flotten geeignet (ab ca. 500+ Geräten spürbar langsamer)
-- Mögliche Erweiterungen: MSSQL-Backend (Abhängigkeiten bereits im Projekt vorhanden), Benutzerauthentifizierung, Excel-Export, E-Mail-Benachrichtigung bei neu entdeckten Geräten
+The app includes a print view (*Print QR Codes*) that generates a QR label for each status value. These labels are printed and placed at physical locations (storage shelf, disposal bin, IT office, etc.). In the device list, clicking "QR Code" opens the camera – scanning a label immediately updates the device's status with no manual input required.
+
+---
+
+## Known Limitations & Possible Extensions
+
+- No multi-user support: no authentication, no write-lock on concurrent access
+- Not suitable for very large fleets (noticeably slower with ~500+ devices)
+- Possible extensions: MSSQL backend (dependencies already present in the project), user authentication, Excel export, email notifications for newly discovered devices
+
+---
+
+## Language Versions
+
+- 🇩🇪 [Deutsche Version (README.de.md)](README.de.md)
